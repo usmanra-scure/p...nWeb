@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Hacker Portal</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: black; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #matrix-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        /* Access Overlay */
+        #access-screen {
+            position: fixed; z-index: 10; background: black;
+            width: 100%; height: 100%; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        input {
+            background: transparent; border: 2px solid #00ff41;
+            color: #00ff41; padding: 10px; font-size: 1.2rem;
+            text-align: center; outline: none; box-shadow: 0 0 10px #00ff41;
+        }
+
+        .container { text-align: center; z-index: 1; display: none; }
+
+        /* VIP Header */
+        .vip-header {
+            font-size: 1.8rem; color: #fff; padding: 10px 20px;
+            border: 2px solid #ff0055; border-radius: 5px;
+            box-shadow: 0 0 15px #ff0055; text-shadow: 0 0 10px #ff0055;
+            margin-bottom: 30px; background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Small Melty Blink Box */
+        .melty-box {
+            background: rgba(0, 242, 255, 0.1); padding: 15px 25px;
+            border: 3px solid #00f2ff; display: inline-block;
+            animation: blink 0.4s infinite alternate, melt 2s infinite ease-in-out;
+        }
+
+        .melty-box a {
+            text-decoration: none; color: #00f2ff;
+            font-size: 1.1rem; font-weight: bold; text-shadow: 0 0 8px #00f2ff;
+        }
+
+        /* VPN Warning with Arrows */
+        .vpn-tag {
+            margin-top: 40px; font-size: 1.2rem; color: #ff3e3e;
+            font-weight: bold; letter-spacing: 2px;
+            text-shadow: 0 0 10px #ff3e3e;
+            animation: pulse 1s infinite;
+        }
+
+        .arrow { color: #ffcc00; animation: blink-arrow 0.5s infinite alternate; }
+
+        .credits { margin-top: 25px; font-size: 0.7rem; color: #00ff41; opacity: 0.6; }
+
+        @keyframes blink-arrow { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes blink {
+            from { opacity: 1; box-shadow: 0 0 20px #00f2ff; border-color: #00f2ff; }
+            to { opacity: 0.5; box-shadow: 0 0 5px #ff0055; border-color: #ff0055; }
+        }
+        @keyframes melt {
+            0%, 100% { border-radius: 20px 10px 30px 10px; transform: scale(1); }
+            50% { border-radius: 10px 30px 10px 25px; transform: scale(1.02); }
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div id="access-screen">
+        <h2 style="color:#00ff41; margin-bottom:20px;">ENTER ACCESS KEY</h2>
+        <input type="password" id="keyInput" placeholder="Type Key Here...">
+        <button onclick="checkKey()" style="margin-top:20px; background:#00ff41; border:none; padding:10px 20px; cursor:pointer; font-weight:bold;">ACCESS</button>
+    </div>
+
+    <div class="container" id="mainContent">
+        <div class="vip-header">HD P**N SITES</div>
+
+        <div class="melty-box">
+            <a href="https://toppornsites.com" target="_blank">https://toppornsites.com</a>
+        </div>
+
+        <!-- Arrows Added Here -->
+        <div class="vpn-tag">
+            <span class="arrow">>></span> USE VPN MUST <span class="arrow"><<</span>
+        </div>
+
+        <div class="credits">POWERED BY ITS_TALHA</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const letters = "MAZY0101HACKER";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ff41"; ctx.font = fontSize + "px arial";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+
+        function checkKey() {
+            const input = document.getElementById('keyInput').value;
+            if(input.toUpperCase() === "MAZY") {
+                document.getElementById('access-screen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+            } else { alert("WRONG KEY! TRY AGAIN."); }
+        }
+    </script>
+</body>
+</html>
